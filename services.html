@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services | Prime Tech</title>
+<meta name="description" content="Website design, QuickBooks setup, app development and e-forms by Prime Tech.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+:root{
+  --navy:#0b1f3a; --blue:#1e6fff; --teal:#00d4b4; --ink:#1c2a3f;
+  --muted:#5b6b82; --bg:#f5f8fd; --white:#fff; --radius:16px;
+  --shadow:0 10px 30px rgba(11,31,58,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1140px,92%);margin:0 auto}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #e6ecf5}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.5rem;color:var(--navy)}
+.brand img{width:42px;height:42px}
+.brand span{color:var(--blue)}
+.nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+.nav ul a{font-weight:600;color:var(--muted);transition:.2s}
+.nav ul a:hover,.nav ul a.active{color:var(--blue)}
+.menu-btn{display:none;background:none;border:0;font-size:1.8rem;color:var(--navy);cursor:pointer}
+
+/* Buttons */
+.btn{display:inline-block;padding:13px 26px;border-radius:50px;font-weight:700;border:2px solid transparent;cursor:pointer;font-size:1rem;transition:.2s}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:#0b52d6;transform:translateY(-2px)}
+.btn-outline{border-color:#fff;color:#fff}
+.btn-outline:hover{background:#fff;color:var(--navy)}
+.btn-dark{background:var(--navy);color:#fff}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#0b1f3a 0%,#0e3a8a 100%);color:#fff;padding:96px 0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,180,.35),transparent 70%)}
+.hero .container{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.15;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{font-size:1.15rem;opacity:.9;margin-bottom:30px;max-width:520px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-art{display:flex;justify-content:center}
+.hero-art img{width:min(320px,70%);filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+
+.page-hero{background:linear-gradient(135deg,#0b1f3a,#0e3a8a);color:#fff;padding:64px 0;text-align:center}
+.page-hero h1{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:10px}
+.page-hero p{opacity:.85;max-width:620px;margin:0 auto}
+
+/* Sections */
+section{padding:80px 0}
+.alt{background:var(--bg)}
+.section-title{text-align:center;margin-bottom:48px}
+.section-title h2{font-size:clamp(1.7rem,3.5vw,2.3rem);color:var(--navy);margin-bottom:10px}
+.section-title p{color:var(--muted);max-width:600px;margin:0 auto}
+.grid{display:grid;gap:26px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);transition:.25s;border:1px solid #edf1f8}
+.card:hover{transform:translateY(-6px)}
+.icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--blue),#0b3fb3);display:grid;place-items:center;font-size:1.6rem;margin-bottom:18px}
+.card h3{color:var(--navy);margin-bottom:8px}
+.card p{color:var(--muted)}
+.link{display:inline-block;margin-top:14px;color:var(--blue);font-weight:700}
+
+/* Stats */
+.stats{background:var(--navy);color:#fff;padding:48px 0}
+.stats .grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));text-align:center}
+.stats b{display:block;font-size:2.3rem;color:var(--teal)}
+
+/* Steps */
+.step{text-align:center}
+.step .num{width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;margin:0 auto 14px;font-size:1.2rem}
+
+/* Service detail */
+.service{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:50px 0;border-bottom:1px solid #e6ecf5}
+.service:last-child{border-bottom:0}
+.service:nth-child(even) .s-text{order:2}
+.service h2{color:var(--navy);margin-bottom:10px}
+.service p{color:var(--muted);margin-bottom:16px}
+.ticks{list-style:none;display:grid;gap:8px}
+.ticks li::before{content:"✔";color:var(--teal);font-weight:800;margin-right:10px}
+.s-visual{background:linear-gradient(135deg,#eaf1ff,#dff9f4);border-radius:var(--radius);min-height:240px;display:grid;place-items:center;font-size:5rem}
+
+/* Pricing */
+.price{text-align:center}
+.price .amt{font-size:2rem;font-weight:800;color:var(--blue);margin:10px 0}
+.price .ticks{text-align:left;margin:18px 0}
+.price.featured{border:2px solid var(--blue);position:relative}
+.price.featured::before{content:"Most popular";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:.8rem;font-weight:700;padding:4px 14px;border-radius:30px}
+
+/* Testimonials */
+.quote{font-style:italic;color:var(--ink)}
+.who{margin-top:14px;font-weight:700;color:var(--navy);font-style:normal}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--blue),#0b3fb3);color:#fff;text-align:center;padding:70px 0}
+.cta h2{font-size:2rem;margin-bottom:12px}
+.cta p{opacity:.9;margin-bottom:24px}
+
+/* Contact */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.info-item{display:flex;gap:16px;margin-bottom:22px}
+.info-item .icon{flex:none;margin:0}
+form{display:grid;gap:16px}
+label{font-weight:600;font-size:.92rem;color:var(--navy)}
+input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid #d5deec;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,111,255,.15)}
+textarea{min-height:130px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid #edf1f8}
+summary{font-weight:700;color:var(--navy);cursor:pointer}
+details p{margin-top:10px;color:var(--muted)}
+.msg{display:none;padding:12px 16px;border-radius:10px;background:#e3fbf6;color:#05725f;font-weight:600}
+
+/* Footer */
+footer{background:var(--navy);color:#c4d0e4;padding:60px 0 24px}
+footer .grid{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+footer h4{color:#fff;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:var(--teal)}
+footer .brand{color:#fff;margin-bottom:12px}
+.copy{border-top:1px solid #1d3558;margin-top:40px;padding-top:20px;text-align:center;font-size:.9rem}
+
+/* WhatsApp float */
+.wa{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:1.8rem;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:60}
+
+@media(max-width:860px){
+  .menu-btn{display:block}
+  .nav ul{position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 0;gap:18px;border-bottom:1px solid #e6ecf5;display:none}
+  .nav ul.open{display:flex}
+  .hero .container,.service,.contact-wrap{grid-template-columns:1fr}
+  .service:nth-child(even) .s-text{order:0}
+  .hero-art{display:none}
+  footer .grid{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr}
+}
+
+/* Our Work */
+.work-card{padding:0;overflow:hidden}
+.browser{background:#e9eef7;padding:10px 14px;display:flex;align-items:center;gap:6px}
+.browser i{width:10px;height:10px;border-radius:50%;background:#c3cde0;display:inline-block}
+.browser span{margin-left:10px;background:#fff;border-radius:20px;padding:3px 14px;font-size:.8rem;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.work-visual{height:170px;display:grid;place-items:center;color:#fff;font-size:1.5rem;font-weight:800;text-align:center;padding:20px;background:linear-gradient(135deg,#0b1f3a,#1e6fff)}
+.work-visual.v2{background:linear-gradient(135deg,#0e3a8a,#00b89c)}
+.work-body{padding:24px 28px 28px}
+.tag{display:inline-block;background:#eaf1ff;color:var(--blue);font-size:.78rem;font-weight:700;padding:3px 12px;border-radius:30px;margin-bottom:10px}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="index.html" class="brand"><img src="icon.svg" alt="Prime Tech logo">Prime<span>Tech</span></a>
+    <button class="menu-btn" aria-label="Menu">☰</button>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="index.html#work">Our Work</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="btn btn-primary" style="color:#fff">Get a Quote</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>Our Services</h1>
+    <p>Everything your business needs to work smarter online.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+
+    <div class="service" id="websites">
+      <div class="s-text">
+        <h2>🌐 Website Design & Development</h2>
+        <p>A website is your 24/7 shop window. We build clean, fast sites that work on every phone, tablet and computer.</p>
+        <ul class="ticks">
+          <li>Custom, mobile-friendly design</li>
+          <li>Business, NGO, church, school and shop websites</li>
+          <li>Contact forms, WhatsApp button, maps and galleries</li>
+          <li>Domain, hosting and SEO setup</li>
+          <li>Admin panel so you can update content yourself</li>
+        </ul>
+      </div>
+      <div class="s-visual">🖥️</div>
+    </div>
+
+    <div class="service" id="quickbooks">
+      <div class="s-text">
+        <h2>📊 QuickBooks Setup & Support</h2>
+        <p>Know exactly where your money is. We set up QuickBooks properly and teach your team to use it.</p>
+        <ul class="ticks">
+          <li>Company setup and chart of accounts</li>
+          <li>Invoicing, expenses, payroll and tax tracking</li>
+          <li>Bank reconciliation and clean-up of old records</li>
+          <li>Financial reports: profit & loss, balance sheet, cash flow</li>
+          <li>Staff training and monthly support</li>
+        </ul>
+      </div>
+      <div class="s-visual">💼</div>
+    </div>
+
+    <div class="service" id="apps">
+      <div class="s-text">
+        <h2>📱 App Development</h2>
+        <p>From simple tools to full platforms, we build apps that solve real problems for your business.</p>
+        <ul class="ticks">
+          <li>Android apps and installable web apps (PWA)</li>
+          <li>User login, dashboards and notifications</li>
+          <li>Booking, ordering, chat and payment features</li>
+          <li>Cloud database and secure data storage</li>
+          <li>Updates, bug fixes and maintenance</li>
+        </ul>
+      </div>
+      <div class="s-visual">📲</div>
+    </div>
+
+    <div class="service" id="eforms">
+      <div class="s-text">
+        <h2>📝 E-Forms</h2>
+        <p>Stop chasing paper. Collect information online and see every response in one place.</p>
+        <ul class="ticks">
+          <li>Registration, application and membership forms</li>
+          <li>Surveys, feedback and order forms</li>
+          <li>File and photo uploads</li>
+          <li>Responses saved to a database or sent to email</li>
+          <li>Export to Excel or PDF</li>
+        </ul>
+      </div>
+      <div class="s-visual">📋</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="section-title">
+      <h2>Pricing Packages</h2>
+      <p>Sample packages. Edit the prices to match your own rates.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card price">
+        <h3>Starter</h3>
+        <div class="amt">UGX 500,000</div>
+        <ul class="ticks">
+          <li>1–3 page website</li>
+          <li>Mobile friendly</li>
+          <li>Contact form</li>
+          <li>1 month support</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">Choose Starter</a>
+      </div>
+      <div class="card price featured">
+        <h3>Business</h3>
+        <div class="amt">UGX 1,500,000</div>
+        <ul class="ticks">
+          <li>Up to 8 pages</li>
+          <li>E-forms included</li>
+          <li>Admin panel</li>
+          <li>3 months support</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">Choose Business</a>
+      </div>
+      <div class="card price">
+        <h3>Custom</h3>
+        <div class="amt">Get a quote</div>
+        <ul class="ticks">
+          <li>Apps and platforms</li>
+          <li>QuickBooks setup</li>
+          <li>Custom features</li>
+          <li>Priority support</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">Request Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Not sure what you need?</h2>
+    <p>Tell us about your business and we will recommend the right solution.</p>
+    <a href="contact.html" class="btn btn-dark">Talk to Us</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container grid">
+    <div>
+      <a href="index.html" class="brand"><img src="icon.svg" alt="Prime Tech logo">Prime<span>Tech</span></a>
+      <p>Websites, QuickBooks, apps and e-forms for businesses that want to grow.</p>
+    </div>
+    <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="services.html#websites">Websites</a></li><li><a href="services.html#quickbooks">QuickBooks</a></li><li><a href="services.html#apps">Apps</a></li><li><a href="services.html#eforms">E-Forms</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>📞 +256 700 000 000</li><li>✉️ info@primetech.com</li><li>📍 Your town, Uganda</li></ul></div>
+  </div>
+  <div class="container copy">© 2026 Prime Tech. All rights reserved.</div>
+</footer>
+
+<a class="wa" href="https://wa.me/256700000000" target="_blank" aria-label="Chat on WhatsApp">💬</a>
+<script>
+// Mobile menu
+const btn = document.querySelector('.menu-btn');
+const menu = document.querySelector('.nav ul');
+if (btn) btn.addEventListener('click', () => menu.classList.toggle('open'));
+
+// Contact form -> opens WhatsApp with the message pre-filled
+// CHANGE this to your real WhatsApp number (country code, no + or spaces)
+const WHATSAPP_NUMBER = '256700000000';
+
+const form = document.getElementById('contactForm');
+if (form) {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const text =
+      `Hello Prime Tech,%0A` +
+      `Name: ${encodeURIComponent(d.get('name'))}%0A` +
+      `Phone: ${encodeURIComponent(d.get('phone'))}%0A` +
+      `Email: ${encodeURIComponent(d.get('email'))}%0A` +
+      `Service: ${encodeURIComponent(d.get('service'))}%0A` +
+      `Message: ${encodeURIComponent(d.get('message'))}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+    document.getElementById('formMsg').style.display = 'block';
+    form.reset();
+  });
+}
+
+</script>
+</body>
+</html>
